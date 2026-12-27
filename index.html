@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Still Cold</title>
+<meta name="description" content="When the power goes out, know what in your fridge to eat first, what to freeze and what to throw away.">
+<meta name="theme-color" content="#e3e9ea"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg"><link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#todo" data-t="skip"></a>
+<header><p class="brand">Still Cold</p><button id="lang" class="link"></button></header>
+<main>
+  <section class="say"><h1 id="head" aria-live="polite"></h1>
+    <div class="power" id="hands"><p><b id="state"></b><span id="sub"></span></p><div class="acts"><button id="power"></button><button id="door" class="link"></button></div><div id="since" hidden></div></div>
+    <div id="ask" class="note" hidden></div><div id="early" class="note" hidden></div>
+    <div id="demo" hidden></div></section>
+  <section class="fridge" id="things" aria-labelledby="fr"><h2 id="fr" class="vh" data-t="yourFridge"></h2><img class="lit" src="/fridge-on.webp" width="700" height="1308" alt=""><img class="dim" src="/fridge-off.webp" width="700" height="1308" alt=""><div id="shelves"></div></section>
+  <section class="label"><h2 id="todoH" data-t="todo"></h2><div id="todo" tabindex="-1"></div>
+    <div class="pad"><button id="add"></button></div>
+    <dl class="cold"><div><dt data-t="coldF"></dt><dd id="coldF"></dd></div><div><dt data-t="coldZ"></dt><dd id="coldZ"></dd></div></dl></section>
+  <section class="more">
+    <details id="home" hidden><summary id="homeSum"></summary><div id="homeIn"></div></details>
+    <details id="setup"><summary data-t="setup"></summary><div class="in">
+      <label for="sched" data-t="schedL"></label><textarea id="sched" rows="2" spellcheck="false"></textarea><p id="schedMsg" class="hint" role="status"></p>
+      <label for="fill" data-t="fillL"></label><input id="fill" type="range" min="0" max="100" step="5"><p id="fillMsg" class="hint"></p>
+      <label class="check"><input id="hot" type="checkbox"><span data-t="hotL"></span></label>
+      <label for="temp" id="tempL"></label><div class="row"><input id="temp" type="number" inputmode="decimal" step="0.5"><button id="tempGo" data-t="tempGo"></button><button id="unit" class="link"></button></div><p id="tempMsg" class="hint" role="status"></p>
+      <button id="clear" class="link" data-t="clear"></button></div>
+    </details>
+    <details id="how"><summary data-t="how"></summary><div id="howText" class="in"></div></details>
+  </section>
+</main>
+<section class="time" aria-labelledby="tl"><h2 id="tl" class="vh" data-t="look"></h2><div class="timeTop"><output id="at" for="ahead"></output><span id="key"></span><button id="nowBtn" class="link" data-t="backNow"></button></div>
+  <div class="track"><svg id="chart" aria-hidden="true"></svg><input id="ahead" type="range" min="0" max="2160" step="10" value="0"></div></section>
+<dialog id="sheet"><div id="sheetIn"></div></dialog>
+<div id="live" class="vh" role="status"></div>
+<script type="module" src="/src/app.js"></script>
+</body></html>

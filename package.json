@@ -1,0 +1,23 @@
+{
+  "name": "still-cold",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test test/engine.test.mjs test/db.test.mjs test/sync.test.mjs",
+    "test:ui": "node test/ui.mjs && node test/share.mjs && node test/two.mjs"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/backend-client-js": "^1.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "vite": "^8.4.6"
+  }
+}
