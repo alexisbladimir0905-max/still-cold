@@ -4,6 +4,8 @@
 :root{--door:#e3e9ea;--white:#fff;--ink:#12181b;--soft:#4a575d;--line:#c2ccd0;--none:#0b0d0e;--toss:#c81e27;--eat:#f7a600;--freeze:#00659f;--safe:#bcd01f;--keep:#17783a;--time:116px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--door);accent-color:var(--ink);scrollbar-color:var(--soft) var(--door)}
 body{margin:0;color:var(--ink);font:400 17px/1.4 Archivo,sans-serif;min-height:100vh;overflow-x:clip;caret-color:var(--freeze)}::selection{background:var(--eat);color:var(--ink)}
+/* the words arrive with the script: nothing is shown until they are in place, so nothing jumps */
+html:not([data-ready]) :is(main,.time){visibility:hidden}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--white);padding:12px 16px}
 h1,h2,h3,p,ul,dl,dd{margin:0}p{text-wrap:pretty}ul{padding:0;list-style:none}a{color:inherit;text-underline-offset:4px}

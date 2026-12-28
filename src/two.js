@@ -15,4 +15,4 @@ function frames() {
   $('phones').innerHTML = people.map(p => `<div class="unit"><button role="switch" data-who="${p.user_id}"><span></span> <b></b><i aria-hidden="true"></i></button><div class="phone"><iframe data-who="${p.user_id}" title="${T[lang].frame(p.name)}" src="/?phone=${p.user_id}&lang=${lang}"></iframe></div></div>`).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[role=switch]'); if (b) { const w = b.dataset.who; online[w] = !online[w]; words(); nudge(w); } if (e.target.id === 'lang') { lang = lang === 'en' ? 'es' : 'en'; frames(); words(); } });
-frames(); words();
+frames(); words(); document.documentElement.dataset.ready = 1;
